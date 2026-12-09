@@ -28,3 +28,9 @@ i.e., the field `"additional"` will not appear as a sub-object of the JSON-LD.
 # Security
 
 POSTing to a model with this behaviour enabled implies being able to inject any arbitrary data into the objects which your server will then serve. Please take care to set appropriate permissions and restrictions around this power and be cautious about the context in which you are using this package.
+
+## Restricting the model input and output with shapes
+
+In many cases where you are accepting arbitrary data from public sources, a good approach to secure the data against malicious input is to validate it, and (in terms of the open world assumption), to close and restrict the data (at least as it is serialized/outputted).
+
+This package supports some such validation through the use of [SHACL](https://www.w3.org/TR/shacl/) shapes, backed by [PySHACL](https://codeberg.org/RDFLib/pySHACL).
